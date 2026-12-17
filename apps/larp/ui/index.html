@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Americas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region><span class="logo"></span><span data-t="brand">Americas</span></div>
+    <div class="win">
+      <button id="btn-min" class="win-btn" aria-label="Minimize" data-aria="win.min"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5h8" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <button id="btn-close" class="win-btn close" aria-label="Close" data-aria="win.close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+  </header>
+
+  <aside class="side">
+    <div class="eyebrow" data-t="side.menu">MENU</div>
+    <nav id="nav" class="nav">
+      <div class="pill" id="pill"></div>
+    </nav>
+    <div class="side-foot">
+      <button class="ghost" id="btn-settings" data-tip="side.settings.tip"><i data-i="gear"></i><span data-t="side.settings">Settings</span></button>
+      <button class="ghost" id="btn-logs"><i data-i="folder"></i><span data-t="side.logs">Open logs folder</span></button>
+      <button class="ghost" id="btn-zip" data-tip="side.zip.tip" title="Puts the logs and settings in one zip (your Windows user name taken out) to attach to an issue."><i data-i="zip"></i><span data-t="side.zip">Zip logs for a report</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="pages" class="pages"></div>
+    <footer class="bar">
+      <div id="summary" class="summary"></div>
+      <button id="btn-save" class="btn" data-t="bar.save">Save</button>
+      <button id="btn-start" class="btn primary big"><i data-i="play"></i><span data-t="bar.start">Start game</span></button>
+    </footer>
+    <div id="toast" class="toast"><i data-i="check"></i><span id="toast-text"></span></div>
+  </main>
+</div>
+<div id="modal" class="modal" hidden><div class="dialog"><p id="modal-text"></p><div class="dialog-btns" id="modal-btns"></div></div></div>
+<div id="tip" class="tip" hidden></div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

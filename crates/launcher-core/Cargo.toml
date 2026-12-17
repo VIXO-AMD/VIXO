@@ -1,0 +1,15 @@
+[package]
+name = "launcher-core"
+version = "1.0.0"
+edition = "2021"
+description = "Settings files, hardware detection and packaging for the VIXO launcher"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+tempfile = "3"
