@@ -4,6 +4,8 @@
 
 # VIXO
 
+**⚠️ THIS REPO IS NOT FULL (DMCA REASONS) SO JOIN DC ⚠️**
+
 **A DirectX 12 graphics runtime for running Xbox Series X|S titles on Windows, focused on AMD Radeon GPUs.**
 
 Rust · Windows 10/11 · DirectX 12 · GPL-3.0-or-later
@@ -25,6 +27,7 @@ VIXO maps a title's original x86-64 Xbox executable, its D3D12.X command streams
 |---|---|
 | [![Status](https://img.shields.io/badge/status-in%20development-orange)](#) | [![Rust](https://img.shields.io/badge/Rust-1.88%2B%20edition%202024-dea584?logo=rust)](#) |
 | [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?logo=windows11)](#) | [![Graphics](https://img.shields.io/badge/graphics-DirectX%2012-00adef)](#) |
+| [![Discord](https://img.shields.io/discord/SERVER_ID?style=flat&logo=discord&logoColor=white&color=5865F2)](ССЫЛКА_ПРИГЛАШЕНИЯ)
 | [![Shaders](https://img.shields.io/badge/shaders-HLSL%20%2B%20DXBC%2FDXIL-9b4fdb)](#) | [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE) |
 
 Build-status, release and community badges are intentionally omitted: this repository currently has **no CI workflows, no GitHub Releases and no community channels**. They will be added when the corresponding infrastructure exists.
