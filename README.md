@@ -80,7 +80,7 @@ Verified AMD GPU coverage means the code contains generation-specific handling a
 
 ```mermaid
 flowchart TB
-    subgraph APP["larp.exe (apps/larp)"]
+    subgraph APP["VIXO.exe (apps/larp)"]
         GUI["Launcher window\n(Tauri, launcher-core)"]
         CLI["CLI front end\n(play · run · census · translate\nprepare-shaders · zip-logs ...)"]
     end
