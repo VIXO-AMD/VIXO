@@ -45,7 +45,7 @@ pub enum ShaderError {
 /// translation is kept by what of them applies to its program instead,
 /// [`emit::rules_for`]), each as its tokens without comments, doc comments
 /// and `#[cfg(test)]` items (`build.rs`, `src_hash.rs`). A rebuild that
-/// changed no token of the code keeps them (the fork VIXO, 4436f8f1);
+/// changed no token of the code keeps them (the fork larp-amd, 4436f8f1);
 /// a change to comments, documentation or tests alone does too.
 pub const SOURCES: &str = env!("LARP_SHADER_SOURCES");
 

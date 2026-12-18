@@ -531,7 +531,7 @@ impl LoaderLock {
 
 /// `LARP_TITLE_WATCHDOG=0`: the title's watchdog is told to quit. It ends
 /// the process when its heartbeat has not changed for 30 one-second ticks,
-/// by writing to address 0 (`+0x23cf683`, which reads as a crash); larp
+/// by writing to address 0 (`+0x23cf683`, which reads as a crash); vixo
 /// feeds the heartbeat while a draw waits for its pipeline, but a stall
 /// elsewhere (stream-in, a long driver call) still trips it. In
 /// VIctory-NVIDIA every run on an RTX 5060 Laptop that ended at
@@ -547,7 +547,7 @@ fn quiet_title_watchdog(base: usize, hash: &blake3::Hash) {
         return;
     };
     eprintln!("LARP_TITLE_WATCHDOG=0: the title's 30 s watchdog is told to quit");
-    let started = std::thread::Builder::new().name("larp-watchdog-off".to_owned()).spawn(move || loop {
+    let started = std::thread::Builder::new().name("vixo-watchdog-off".to_owned()).spawn(move || loop {
         // SAFETY: a byte of the image's writable data (the flag the
         // watchdog reads), found by `watchdog_quit_flag`.
         let byte = unsafe { &*(flag as *const std::sync::atomic::AtomicU8) };

@@ -592,9 +592,9 @@ pub fn differs_by_diagnostics(container: &[u8]) -> bool {
 /// alpha-tested surface can differ.
 /// The pixel programs an AMD host translates with their killed lanes leaving at the kill
 /// when `LARP_NO_LIVE_QUADS` is not set: those device-removed reports name (two from
-/// larp's issue 353, one from VIXO's issue 119 on an RX 6600; two each learned on two
-/// players' PCs in 4.5.1: 35dff73759428365 on RX 9000 in VIXO issues 476 and 479,
-/// b37565055f2f7d3b on RX 7000 in VIXO issues 493 and 526), in order. Every such
+/// larp's issue 353, one from larp-amd's issue 119 on an RX 6600; two each learned on two
+/// players' PCs in 4.5.1: 35dff73759428365 on RX 9000 in larp-amd issues 476 and 479,
+/// b37565055f2f7d3b on RX 7000 in larp-amd issues 493 and 526), in order. Every such
 /// program (`all`) protects more, but its form makes AMD's driver compiler take hours on a
 /// first start (measured 6 December 2026: hours for all, under 5 minutes for this list).
 const DEFAULT_NO_LIVE_QUADS: [u64; 5] = [

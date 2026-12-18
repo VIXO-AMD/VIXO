@@ -189,7 +189,7 @@ pub fn run(
     });
     larp_shader::emit::set_host_nvidia(nvidia);
     // `LARP_VIEW_HEAP_LIMIT` and `LARP_VIEW_TITLE_LIMIT`: translate with the view heap's null slots a run
-    // named (`larp run` sets them from the host's heap: 999999 and 606783 on a heap of 1 000 000 views), so
+    // named (`vixo run` sets them from the host's heap: 999999 and 606783 on a heap of 1 000 000 views), so
     // that the code written here is the code that run made.
     if let Some(n) = std::env::var("LARP_VIEW_HEAP_LIMIT").ok().and_then(|v| v.parse().ok()) {
         larp_shader::emit::set_view_heap_limit(n);
@@ -228,7 +228,7 @@ pub fn run(
             pool(threads.min(jobs.len()), device.as_ref(), |device| {
                 if larp_tracy::ON {
                     let n = named.fetch_add(1, Ordering::Relaxed);
-                    larp_tracy::thread_name(&format!("larp-translate-{n}"));
+                    larp_tracy::thread_name(&format!("vixo-translate-{n}"));
                 }
                 let mut t = Tally {
                     list,
@@ -947,7 +947,7 @@ fn reading_percent(through: u64, all: u64) -> u64 {
 
 /// Pre-warms the gameplay disk shader cache (`LARP_CACHE_DIR/shaders`) using
 /// the exact same host device limits, wave width, and BLAKE3 cache key as
-/// `larp run`, emitting `PROGRESS <done>/<total>` lines for the launcher, and
+/// `vixo run`, emitting `PROGRESS <done>/<total>` lines for the launcher, and
 /// before them, while the title's files are read for the count, `READING
 /// <percent>/100` lines.
 pub fn prepare_shaders(

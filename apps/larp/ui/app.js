@@ -396,7 +396,7 @@ function sync(changedId) {
   try {
     let f = val('framegen', L.fgs), up = val('upscaler', L.upscalers);
     const note = $('#fg-note'); note.textContent = '';
-    // Frame generation takes its inputs from larp's upscaler: picking one sets FSR (or DLSS), and the game's own upscaler turns it off.
+    // Frame generation takes its inputs from VIXO's upscaler: picking one sets FSR (or DLSS), and the game's own upscaler turns it off.
     if (f !== 'off' && up === 'off') {
       if (changedId === 'upscaler') { V.framegen = 'off'; note.textContent = t('note.fg.off'); }
       else {

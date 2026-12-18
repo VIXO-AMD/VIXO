@@ -938,7 +938,7 @@ pub(super) mod gpu {
     }
 
     /// On an AMD host the skip is not taken wave-wide (AMD's shader compiler crashes on the
-    /// widened form, VIXO #348): in a wave32 program and in a wave64 one on a host of
+    /// widened form, larp-amd #348): in a wave32 program and in a wave64 one on a host of
     /// 64-lane waves, each lane keeps its own descriptor (non-uniform), and the program is
     /// still translated.
     #[test]

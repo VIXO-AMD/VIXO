@@ -83,7 +83,7 @@ fn run_tag() -> String {
 }
 
 /// Where to put `fps_log.csv`: beside `play.log` in `<root>/logs/`, where
-/// `<root>` is the install root (the parent of `larp.exe`'s `bin/`). Falls
+/// `<root>` is the install root (the parent of `VIXO.exe`'s `bin/`). Falls
 /// back to `./fps_log.csv` if the exe path or the logs dir is not usable.
 fn csv_path() -> PathBuf {
     let Some(exe) = std::env::current_exe().ok() else {

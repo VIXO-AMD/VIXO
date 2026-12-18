@@ -1,4 +1,4 @@
-//! The benchmark of the F10 menu (VIXO): a camera ride. A route is recorded
+//! The benchmark of the F10 menu (larp-amd): a camera ride. A route is recorded
 //! once while it is played as usual: in every game frame, where the game's
 //! camera is, how it is turned and its field of view, and where the player is,
 //! against the game's own clock (its frame times added up: the camera moves by
@@ -22,7 +22,7 @@
 //! camera does; and the player or his car is not in the picture.
 //!
 //! The routes are the files `route-<n>.txt`, as many as there are: those given
-//! with the package (`benchmark\` beside `larp.exe`) and those of `benchmark\`
+//! with the package (`benchmark\` beside `VIXO.exe`) and those of `benchmark\`
 //! in the data folder, where a recording goes (as the next free number: none
 //! is replaced) and where a route of somebody else's is put to have it here
 //! (the launcher's import does that; a file of the data folder is played in
@@ -187,7 +187,7 @@ fn dir() -> PathBuf {
 }
 
 /// A file of the benchmark's and its text: the data folder's (a recording made here), else
-/// the one given with the package, beside `larp.exe`.
+/// the one given with the package, beside `VIXO.exe`.
 fn file(name: &str) -> Option<(PathBuf, String)> {
     let given = std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.join("benchmark")));
     [Some(dir()), given]

@@ -143,7 +143,7 @@ static LOWERED: AtomicU64 = AtomicU64::new(0);
 /// Categories of 64 MiB or less keep the title's budget: as a Series S four of them are 16, 8, 16 and 1 MiB, as a
 /// Series X 64, 8, 64 and 1 MiB (the five of the world are 80 to 1855 MiB on both). Lowered in the pool's ratio
 /// they gained little and starved what the map and the interface stream: a map that never finished loading
-/// (VIXO issue 376; oloStar1337's analysis there), and with 32 MiB as the line a Series X's two of 64 MiB
+/// (larp-amd issue 376; oloStar1337's analysis there), and with 32 MiB as the line a Series X's two of 64 MiB
 /// went to 37 and the phone's screen stayed black for seconds.
 const SMALL_CATEGORY: u64 = 64 << 20;
 
@@ -527,7 +527,7 @@ impl Locked<'_> {
     /// front-end screen (a load that pauses it too: the two set the same flags) and the budget is one
     /// [`lower_budget`] lowered, up to [`PAUSE_LOAN`] past it (and never
     /// past the title's own) is lent: the title stops evicting the world there, and with the pool full the map's
-    /// resources were refused, the map never finishing (VIXO issue 376). Once the pause ends the title evicts
+    /// resources were refused, the map never finishing (larp-amd issue 376). Once the pause ends the title evicts
     /// back under the budget, as it does after any load.
     fn refuses(&self, extra: u64) -> bool {
         let used = self.used().wrapping_add(extra);

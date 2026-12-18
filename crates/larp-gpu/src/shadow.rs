@@ -2150,7 +2150,7 @@ pub(crate) fn let_go_idle() {
         let idle_ms = crate::host::ram_idle_ms(crate::host::available_physical_ram());
         // Not taken from upstream 8265eab: letting a window in the card's memory go after 2 s
         // when the card is at its target. An RX 6800 XT on 4.5 faulted in a freed heap of placed
-        // buffers right after loading a save (VIXO issue 236); 4.5.1 waits as 4.4 did.
+        // buffers right after loading a save (larp-amd issue 236); 4.5.1 waits as 4.4 did.
         let idle: Vec<(u64, u64)> = map
             .iter()
             .filter(|(_, s)| {

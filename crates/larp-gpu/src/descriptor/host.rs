@@ -1552,7 +1552,7 @@ impl HostHeap {
         // make that pass look at it a second time and find it the same (in
         // our runs half of the 900 slots a pass looked at, 1.5 ms of 7 a
         // frame). A title write on another thread names its slot as before.
-        // (Adapted from VIXO-refined d7f9d664, GPL-3.0; `LARP_PASS_ECHO=1`
+        // (Adapted from larp-amd-refined d7f9d664, GPL-3.0; `LARP_PASS_ECHO=1`
         // names them again, to compare.)
         if was && !(in_heap_pass() && !pass_echo()) {
             self.changed

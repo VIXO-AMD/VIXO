@@ -204,7 +204,7 @@ pub(super) fn name(text: &'static str) -> &'static str {
 }
 
 /// The `controls.ini` the layer reads: the first of its places that is
-/// there (as `crate::modules::gameinput` looks), else one beside larp.exe.
+/// there (as `crate::modules::gameinput` looks), else one beside VIXO.exe.
 fn controls_path() -> PathBuf {
     let mut places = Vec::new();
     if let Ok(p) = std::env::var("LARP_CONTROLS_INI")
@@ -346,7 +346,7 @@ pub(super) fn set(s: &mut State, i: usize, to: usize) {
     }
     if o.key == "display_mode" {
         // Also at once, as Alt+Enter does.
-        // VIXO's borderless window (`larp_gpu::ask_borderless`) switches at once.
+        // larp-amd's borderless window (`larp_gpu::ask_borderless`) switches at once.
         larp_gpu::ask_borderless(Some(value == "borderless"));
         let now = true;
         println!("settings       menu: display_mode -> {}{}", name(o.values[to].1), if now { "" } else { " at the next start" });
@@ -517,7 +517,7 @@ pub(super) fn restart() -> bool {
 
 // ------------------------------------------------------------ shader heap
 
-/// NVIDIA's shader heap for larp.exe as read at the start: none if it
+/// NVIDIA's shader heap for VIXO.exe as read at the start: none if it
 /// could not be read (no NVIDIA driver), else the profile's size in MiB
 /// (none: the driver's default, 512).
 static HEAP: Mutex<Option<Option<u32>>> = Mutex::new(None);
@@ -554,7 +554,7 @@ unsafe extern "system" {
 }
 
 /// Runs `larp nv-profile --mb <mb>` as Administrator (Windows asks first)
-/// for larp.exe and the title's executable. True if it was started.
+/// for VIXO.exe and the title's executable. True if it was started.
 pub(super) fn set_heap(mb: u32) -> bool {
     let Ok(exe) = std::env::current_exe() else { return false };
     let mut params = format!("nv-profile --mb {mb}");

@@ -15,7 +15,7 @@ pub const LANGS: [&str; 2] = ["en", "ru"];
 /// launcher's Settings dialog also picks (`save_panel_theme`).
 pub const THEMES: [&str; 6] = ["default", "midnight", "amethyst", "forest", "ember", "glacier"];
 
-/// The colours the launcher's banner — the picture behind the `VIXO`
+/// The colours the launcher's banner — the picture behind the `larp-amd`
 /// title on its Start page — can take, `random` a new one each start: the
 /// `banner` line of launcher.ini.
 pub const BANNERS: [&str; 9] = ["random", "green", "red", "blue", "violet", "orange", "magenta", "cyan", "gold"];
@@ -37,8 +37,8 @@ const MOVED_FILES: [&str; 4] = ["game-dir.txt", "launcher.ini", "options.ini", "
 /// or the program's own folder when it is not in one. A folder inside a larp source tree is never
 /// returned: the package's `cache\` and `data\` hold game-derived data, which the engine refuses
 /// to write into the repository — a program run straight out of the repository (as
-/// `target\release\larp.exe`) takes its package from beside the tree instead ([`beside_tree`]:
-/// `X:\VIXO` → `X:\VIXO-package`, the same drive it was started on), its small files
+/// `target\release\vixo.exe`) takes its package from beside the tree instead ([`beside_tree`]:
+/// `X:\larp-amd` → `X:\larp-amd-package`, the same drive it was started on), its small files
 /// carried over ([`MOVED_FILES`]); the user's own folders only when that one cannot be made
 /// ([`outside_larp_root`]).
 pub fn find_root(given: Option<PathBuf>, exe_dir: &Path) -> PathBuf {
@@ -89,7 +89,7 @@ fn larp_tree_of(path: &Path) -> Option<PathBuf> {
 }
 
 /// A package folder for a tree: beside it, on the drive the checkout is on
-/// (`X:\VIXO` → `X:\VIXO-package`), so a start from inside the
+/// (`X:\larp-amd` → `X:\larp-amd-package`), so a start from inside the
 /// repository keeps its cache, data and logs on the same drive.
 fn beside_tree(tree: &Path) -> Option<PathBuf> {
     let name = tree.file_name()?;
@@ -526,7 +526,7 @@ mod tests {
     #[test]
     fn a_program_run_from_inside_the_repository_takes_its_package_outside_it() {
         let dir = tempfile::tempdir().unwrap();
-        let root = dir.path().join("VIXO");
+        let root = dir.path().join("larp-amd");
         let exe_dir = root.join("target").join("release");
         let safe = dir.path().join("package");
         fs::create_dir_all(&exe_dir).unwrap();
@@ -549,13 +549,13 @@ mod tests {
     #[test]
     fn without_a_folder_named_the_package_lands_beside_the_tree() {
         let dir = tempfile::tempdir().unwrap();
-        let root = dir.path().join("VIXO");
+        let root = dir.path().join("larp-amd");
         let exe_dir = root.join("target").join("release");
         fs::create_dir_all(&exe_dir).unwrap();
         fs::write(root.join(ROOT_MARKER), "").unwrap();
         fs::write(exe_dir.join("game-dir.txt"), r"D:\Games\TheGame").unwrap();
         // the package is made beside the tree, on the drive the tree itself is on
-        let beside = dir.path().join("VIXO-package");
+        let beside = dir.path().join("larp-amd-package");
         assert_eq!(find_root_with(None, None, &exe_dir), beside);
         assert_eq!(fs::read_to_string(beside.join("game-dir.txt")).unwrap(), r"D:\Games\TheGame");
         assert_eq!(find_root_with(None, Some(root.clone()), &exe_dir), beside);

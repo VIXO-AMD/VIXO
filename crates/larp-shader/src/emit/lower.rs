@@ -2635,7 +2635,7 @@ static HOST_RDNA2: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool
 /// Tells the translator whether the host GPU is AMD RDNA 2 under Windows: an RX 6000 card by its
 /// PCI device id, or an AMD card the host's table does not know whose driver reports no byte
 /// offset views (`D3D12_OPTIONS22`), which every RDNA 2 card that lost the device did. An RX 7000
-/// or RX 9000 card is not RDNA 2 even when an old driver offers no byte offset views (VIXO #80).
+/// or RX 9000 card is not RDNA 2 even when an old driver offers no byte offset views (larp-amd #80).
 pub fn set_host_rdna2(on: bool) {
     HOST_RDNA2.store(on, std::sync::atomic::Ordering::Relaxed);
 }
@@ -2670,7 +2670,7 @@ pub fn heap_first_lane() -> bool {
         Some("0") => false,
         // On every AMD host (it was RX 6000 only): the same fault came on RDNA 3 in a fight with
         // the police (mesh 06a8af4c912176a2, pixel d36148c34da53e8c; RX 7900 XTX and RX 7800 XT,
-        // VIXO issue 247), gone with it on, as upstream has it on every AMD card.
+        // larp-amd issue 247), gone with it on, as upstream has it on every AMD card.
         _ => HOST_IS_AMD.load(std::sync::atomic::Ordering::Relaxed),
     }
 }
@@ -2679,7 +2679,7 @@ pub fn heap_first_lane() -> bool {
 /// (`Module::unify_pixel_discards`, as DXC's `UnifyFunctionExitNodes` leaves them).
 /// `LARP_DEFER_DISCARDS=1` turns it on, `0` or unset leaves it off.
 ///
-/// Why: a report of 0x887A0006 on RX 6000 (VIXO pull request 61) traces the
+/// Why: a report of 0x887A0006 on RX 6000 (larp-amd pull request 61) traces the
 /// page faults to AMD's Windows compiler reviving killed quads in pixel programs with
 /// more than one discard exit ahead of whole-quad sampling. An alternative to
 /// `LARP_NO_LIVE_QUADS`, whose form makes the driver's compiler very slow on AMD.
@@ -10511,7 +10511,7 @@ impl<'a> Lower<'a> {
         }
         // Not on an AMD host: AMD's D3D12 shader compiler (amdxc64.dll) crashes on what the
         // widening makes of such a program (an access violation while the pipeline is made,
-        // RX 9070 XT, compute program c1eee35dbc50a9ef; VIXO #348), where the same program
+        // RX 9070 XT, compute program c1eee35dbc50a9ef; larp-amd #348), where the same program
         // with the handle non-uniform compiles. The handle is each lane's own there, as on
         // the other hosts' paths that do not widen.
         let widenable = matches!(self.x.native.io, StageIo::Cs(_))

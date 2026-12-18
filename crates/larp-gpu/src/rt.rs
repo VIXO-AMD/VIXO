@@ -269,7 +269,7 @@ fn held() -> bool {
         let asked = std::env::var("LARP_RT_HOLD_FRAMES").ok().and_then(|v| v.trim().parse().ok());
         // (Unasked: none held back here. The source, vodka-rdna aa1e59cd, holds 60 on an AMD host.
         // It is not what RX 6000 cards lost the device over on entering the world with 4.7: an
-        // RX 6800 XT with 60 asked for lost it the same, VIXO issue 1077.)
+        // RX 6800 XT with 60 asked for lost it the same, larp-amd issue 1077.)
         let n: u64 = asked.unwrap_or(0);
         if n > 0 {
             tracing::info!(

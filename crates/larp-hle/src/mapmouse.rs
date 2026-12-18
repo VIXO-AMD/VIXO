@@ -212,7 +212,7 @@ unsafe extern "C" fn map_hover_coordinates(regs: *mut Regs) {
     // stored coordinates and its drawing unchanged.
     let at = unsafe { (*regs).r8 };
     let Some(&output) = larp_core::NATIVE_OUTPUT.get() else { return };
-    // VIXO has no virtual HUD (LarpCity's hud_layout), so this hook is never placed.
+    // larp-amd has no virtual HUD (LarpCity's hud_layout), so this hook is never placed.
     let Some(stage): Option<(u32, u32)> = None else { return };
     if !ptr_ok(at) { return; }
     let point = at as *mut f32;

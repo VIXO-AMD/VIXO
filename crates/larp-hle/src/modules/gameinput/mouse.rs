@@ -763,10 +763,10 @@ struct LiveStore {
 }
 
 /// The places a `controls.ini` is looked for, in order: `searched` (the
-/// environment's, the Larp folder's, the folder of `larp.exe`, the working
+/// environment's, the Larp folder's, the folder of `VIXO.exe`, the working
 /// folder), then the folder of the title's `settings.ini` (its data folder,
 /// by `LARP_DATA_DIR` or in the user's folder), each place once (the folder
-/// of `larp.exe` is often the working folder).
+/// of `VIXO.exe` is often the working folder).
 /// The first of `candidates` that can be read, with its text (an empty
 /// file counts: it is the user's, and says "no custom keys"); and the
 /// places tried, in order, up to and with it.
@@ -2453,7 +2453,7 @@ pub fn handle_window_message(
 /// (fork pull request 658): [`PROMPT_MOTION_COUNTS`] raw counts within [`PROMPT_MOTION_WINDOW`].
 /// Every raw report counted before, and a mouse at rest sends one now and then (a sensor that
 /// jitters, a desk that is bumped): each took the prompts from a pad in use, which counts as
-/// used only at a press or a stick moved, so they stayed on the keys (VIXO issue 1108).
+/// used only at a press or a stick moved, so they stayed on the keys (larp-amd issue 1108).
 struct PromptMotion {
     /// When the counts began to add up.
     since: Option<Instant>,
@@ -3040,7 +3040,7 @@ mod tests {
     use super::*;
 
     /// A mouse at rest that reports a count now and then is not a mouse in use; one that is moved is
-    /// (VIXO issue 1108).
+    /// (larp-amd issue 1108).
     #[test]
     fn the_prompts_take_the_mouse_for_used_only_when_it_moves() {
         let start = Instant::now();

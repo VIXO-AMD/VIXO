@@ -2203,7 +2203,7 @@ fn create() -> windows::core::Result<Host> {
                 tracing::warn!(
                     driver = %driver,
                     generation = generation.map_or("", crate::amdgen::AmdGen::name),
-                    "host device: the AMD driver is older than those VIXO is tested with (it offers no byte offset views on this card; Adrenalin 26.11 does): update it (AMD Software: Adrenalin Edition). The RX 6000 workarounds stay off on this card"
+                    "host device: the AMD driver is older than those larp-amd is tested with (it offers no byte offset views on this card; Adrenalin 26.11 does): update it (AMD Software: Adrenalin Edition). The RX 6000 workarounds stay off on this card"
                 );
             }
         }
@@ -15427,7 +15427,7 @@ impl Host {
         // Under AMD's swap chain with FSR frame generation the buffers have the picture's
         // size, and the planes are drawn down to it: the generated frames have that size, and
         // in larger buffers (the interface is 3840x2160 below a 4K output) some of them were
-        // shown black (VIXO issue 237, found by jmsncode; from SAS CNF LARP LAUNCHER 1.4.1).
+        // shown black (larp-amd issue 237, found by jmsncode; from SAS CNF LARP LAUNCHER 1.4.1).
         let (width, height) = if crate::dlssfg::at_picture_size() {
             own
         } else {
@@ -15563,7 +15563,7 @@ impl Host {
             // XeSS frame generation: the frame's inputs, with the picture before the interface planes as the HUD-less
             // one. Copied whole, that is the game's picture; else it is the back buffer once the first plane is
             // drawn on it scaled, below, as Intel's swap chain takes no HUD-less picture of another size than its
-            // back buffer (VIXO issue 339; after Not4Eric's pull request 288).
+            // back buffer (larp-amd issue 339; after Not4Eric's pull request 288).
             if whole {
                 if let Some(inputs) = crate::xefg::tag(list, texture, D3D12_RESOURCE_STATE_COPY_SOURCE, [width, height]) {
                     copy.hold(Box::new(inputs));

@@ -1,5 +1,5 @@
 //! Intel XeSS frame generation from Intel's `libxess_fg.dll` and `libxell.dll` (`LARP_XESS_PATH`, or `xess\` beside
-//! `larp.exe`): named as the frame generator in the menu (`frame_generator = xess`, read at the start; the
+//! `VIXO.exe`): named as the frame generator in the menu (`frame_generator = xess`, read at the start; the
 //! multiplier is then the menu's frame generation, changed while it runs; after sousa's b81efec6 in
 //! SousaTrashBin/larp), or `LARP_XESS_FG=<2..4>` (a fixed multiplier, over the menu); 2x to 4x within what the card
 //! offers. Unlike [`crate::dlssfg`], whose own pacer shows
@@ -218,7 +218,7 @@ pub(crate) fn status() -> Option<(String, u32)> {
 
 fn load() -> Result<Api, String> {
     use windows_sys::Win32::System::LibraryLoader::{GetProcAddress, LOAD_WITH_ALTERED_SEARCH_PATH, LoadLibraryExW};
-    // The folder named, else `xess` beside larp.exe (where the launcher puts Intel's files).
+    // The folder named, else `xess` beside VIXO.exe (where the launcher puts Intel's files).
     let dir = std::env::var("LARP_XESS_PATH")
         .ok()
         .filter(|p| !p.trim().is_empty())

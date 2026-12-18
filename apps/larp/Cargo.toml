@@ -1,5 +1,5 @@
 [package]
-name = "larp"
+name = "vixo"
 description = "Command-line front end: inspect, census, convert, run."
 version.workspace = true
 edition.workspace = true

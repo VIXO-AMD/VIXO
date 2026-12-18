@@ -764,7 +764,7 @@ pub fn load(path: PathBuf) {
             format!("; fixed by the environment: {}", fixed.join(", "))
         }
     );
-    // VIXO sizes the swap chain itself (native ultrawide): no present size is asked here.
+    // larp-amd sizes the swap chain itself (native ultrawide): no present size is asked here.
     for o in opts.iter().filter(|o| matches!(o.def.target, Target::OutputSize { .. })) {
         let given = match (&o.env, o.running) {
             (Some((_, v)), _) => format!("{} from {}", o.number(*v), o.def.env.unwrap_or_default()),
@@ -785,7 +785,7 @@ pub fn load(path: PathBuf) {
 }
 
 /// Alt+Enter switched the window, on the window's thread (`larp_gpu::on_alt_enter`).
-#[allow(dead_code)] // VIXO's Alt+Enter has no callback to the menu.
+#[allow(dead_code)] // larp-amd's Alt+Enter has no callback to the menu.
 fn alt_enter_switched(borderless: bool) {
     if let Some(s) = state().as_mut() {
         extra::alt_enter_switched(s, borderless);
@@ -976,7 +976,7 @@ unsafe fn put(block: *mut u8, target: Target, v: f64) {
                 let is_non_16_9 = h > 0 && ((f64::from(w) / f64::from(h)) - (16.0 / 9.0)).abs() > 0.02;
                 if (w, h) != (3840, 2160) && !is_non_16_9 {
                     write(block, 0x638, Kind::Bool, 1.0);
-                    // VIXO has no virtual HUD (LarpCity's hud_layout): always the 4K layout.
+                    // larp-amd has no virtual HUD (LarpCity's hud_layout): always the 4K layout.
                     let legacy = legacy_ui_size(None);
                     write(block, 0x63C, Kind::U32, f64::from(legacy.0));
                     write(block, 0x640, Kind::U32, f64::from(legacy.1));

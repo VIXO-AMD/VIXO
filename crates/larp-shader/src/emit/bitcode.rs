@@ -603,7 +603,7 @@ impl Module {
     /// (`Shader::heap_handle`) because AMD's driver makes a wrong address from an index loaded
     /// per lane, although every lane holds the same. Taking the read away for that very reason
     /// took the workaround away: in 4.7 every RX 6000 card lost the device in the world's first
-    /// frames, a page fault past the view heap (VIXO issues 1077, 1079, 1082 to 1092; in
+    /// frames, a page fault past the view heap (larp-amd issues 1077, 1079, 1082 to 1092; in
     /// pixel 59b1ba494f18c894, the program of the draw issue 1092 names, 8 of 11 such handles
     /// had lost the read).
     pub fn set_keep_first_lane(&mut self, on: bool) {

@@ -1,4 +1,4 @@
-//! The launcher's window: `larp` without a command. The logic is in `launcher-core`, the page in `ui/`.
+//! The launcher's window: `vixo` without a command. The logic is in `launcher-core`, the page in `ui/`.
 
 use launcher_core::{
     app::{self, SavePayload, SaveResult, Snapshot},
@@ -159,7 +159,7 @@ fn start_game(root: State<'_, Root>, console: String) -> Result<(), String> {
 static PREPARE: Mutex<Option<std::process::Child>> = Mutex::new(None);
 
 /// Builds every shader of the game's files into the disk cache in one go,
-/// without starting the game: `larp prepare-shaders <game's folder>
+/// without starting the game: `vixo prepare-shaders <game's folder>
 /// --pipelines` with the switches of options.ini (the cache folder and the
 /// translation settings among them), its output in
 /// `logs\prepare-shaders.log`, whose `READING`/`PROGRESS` lines the Start
@@ -181,7 +181,7 @@ fn prepare_shaders(root: State<'_, Root>) -> Result<(), String> {
         *prepare = None;
     }
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let bin = exe.parent().map(PathBuf::from).ok_or("larp.exe has no folder")?;
+    let bin = exe.parent().map(PathBuf::from).ok_or("VIXO.exe has no folder")?;
     let options_file = root.0.join("options.ini");
     let opt =
         play::Options::parse(&ini::read_lines(&options_file), &options_file).map_err(|e| e.to_string())?;

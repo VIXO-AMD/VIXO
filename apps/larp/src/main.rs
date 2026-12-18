@@ -1,4 +1,4 @@
-//! `larp`: the command-line front end.
+//! `vixo`: the command-line front end.
 //!
 //! Every command reads the user's own files and writes only to stdout or to
 //! the user's cache directory (outside the repository).
@@ -91,7 +91,7 @@ static BUILD_ID: &str = concat!("VODKA-BUILD-ID:", env!("VODKA_BUILD_ID"), ";");
 
 #[derive(Parser)]
 #[command(
-    name = "larp",
+    name = "vixo",
     version = option_env!("LARP_VERSION").unwrap_or(env!("CARGO_PKG_VERSION")),
     about = "Run an Xbox Series title natively on Windows"
 )]
@@ -184,7 +184,7 @@ enum Command {
         jobs: Option<usize>,
     },
     /// Pre-warm the gameplay disk shader cache (`LARP_CACHE_DIR/shaders`)
-    /// using the exact same host device limits and cache key as `larp run`.
+    /// using the exact same host device limits and cache key as `vixo run`.
     #[cfg(feature = "diagnostics")]
     PrepareShaders {
         paths: Vec<PathBuf>,
@@ -243,7 +243,7 @@ enum Command {
         /// Remove the "Larp (shader heap)" profile (requires Administrator).
         #[arg(long)]
         remove: bool,
-        /// Extra executable names to include alongside `larp.exe`.
+        /// Extra executable names to include alongside `VIXO.exe`.
         #[arg(long = "exe", value_name = "EXE")]
         exes: Vec<String>,
     },
@@ -278,7 +278,7 @@ fn main() -> Result<()> {
     larp_core::logging::init();
     // Logs the whole marker so link-time optimisation cannot drop its text.
     tracing::info!(build = std::hint::black_box(BUILD_ID), "vodka build");
-    larp_tracy::thread_name("larp-main");
+    larp_tracy::thread_name("vixo-main");
     larp_tracy::wait_for_profiler();
     let cli = Cli::parse_from(launcher_core::play::old_switches(std::env::args_os().collect()));
     larp_core::i18n::initialize(cli.lang.as_deref());

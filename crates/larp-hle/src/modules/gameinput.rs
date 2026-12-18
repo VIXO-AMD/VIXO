@@ -1865,7 +1865,7 @@ mod host {
                 self.packets.gone(slot);
             }
             // Fall back to native PlayStation HID pads (DualSense / DualShock 4) in empty slots.
-            // VIXO: a pad keeps its slot (and its rumble) while another disconnects.
+            // larp-amd: a pad keeps its slot (and its rumble) while another disconnects.
             if let Some((ps_id, ps_pad)) = super::playstation::hid_for_slot(slot, &self.ps_cache, |i| {
                 PS_SLOT_IDS[i].load(Ordering::Relaxed)
             }) {

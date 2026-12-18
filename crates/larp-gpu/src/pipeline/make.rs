@@ -1732,7 +1732,7 @@ const HOLD_EMPTY: Duration = Duration::from_secs(3);
 /// With pipelines waiting and none made for this long, the title is held for them no more
 /// ([`progress`], [`wait_until_all_made`]). Both waits had no limit, so anything that keeps a
 /// pipeline from being made kept the title at its menu for good, the count a few short of its
-/// end, with nothing in the log (VIXO issues 1142 and 1140, whose cause was
+/// end, with nothing in the log (larp-amd issues 1142 and 1140, whose cause was
 /// [`wait_for_commit`]). The line says what the workers and the queue were at.
 const HOLD_STUCK: Duration = Duration::from_secs(180);
 
@@ -2327,7 +2327,7 @@ fn waits_for_commit(waiting: bool, left: u64) -> bool {
 /// the wait ends only with the hold: on a PC that never has [`COMMIT_ENOUGH`] left again the
 /// first two workers made all the rest, every other worker kept its one, and the hold, which
 /// ends when none is waiting, never ended. The count stood short of its end by the workers
-/// less two for good (10 of 60619 with 12 workers, 14 with 16; VIXO issues 1142, 1140).
+/// less two for good (10 of 60619 with 12 workers, 14 with 16; larp-amd issues 1142, 1140).
 fn wait_for_commit(worker: usize) {
     static ASKED: AtomicU64 = AtomicU64::new(0);
     static WAITING: AtomicBool = AtomicBool::new(false);
@@ -2484,7 +2484,7 @@ fn say_drained() {
 /// AMD cards not known to compile it; RX 6000 and RX 7000 cards
 /// ([`GLASS_SAFE`]) make it: without it car glass drew black or flickered,
 /// and an RX 7900 XTX compiled and ran it without a fault (vodka-rdna
-/// b1a7f0e2, GPL-3.0). `VIXO_GLASS_PREPASS=1` makes it on every card,
+/// b1a7f0e2, GPL-3.0). `LARP_AMD_GLASS_PREPASS=1` makes it on every card,
 /// `=0` leaves it out on every AMD card.
 const AMD_GLASS_PREPASS: &str = "cad3ecfdcdcf2a7d";
 
@@ -2498,10 +2498,10 @@ pub(crate) fn set_glass_safe(safe: bool) {
 }
 
 /// Whether the glass prepass is left out on this AMD host: as asked
-/// (`VIXO_GLASS_PREPASS`), else on every card but [`GLASS_SAFE`]'s.
+/// (`LARP_AMD_GLASS_PREPASS`), else on every card but [`GLASS_SAFE`]'s.
 fn amd_glass_out() -> bool {
     static ASKED: OnceLock<Option<bool>> = OnceLock::new();
-    let asked = *ASKED.get_or_init(|| match std::env::var("VIXO_GLASS_PREPASS").ok().as_deref().map(str::trim) {
+    let asked = *ASKED.get_or_init(|| match std::env::var("LARP_AMD_GLASS_PREPASS").ok().as_deref().map(str::trim) {
         Some("1") => Some(true),
         Some("0") => Some(false),
         _ => None,
@@ -2534,13 +2534,13 @@ fn amd_glass_left_out(shaders: &[Arc<Shader>]) -> bool {
 /// Mesh program at whose `DispatchMesh` AMD's RX 9000 driver loses the device
 /// (page fault, 0x887A0006): every GPU crash record with breadcrumbs from an
 /// RX 9000 card that stopped at one of two programs stopped at this one or at
-/// [`AMD_MESH_ASKED`] (VIXO #65 on an RX 9060 XT, play logs 18 and 20 at the
+/// [`AMD_MESH_ASKED`] (larp-amd #65 on an RX 9060 XT, play logs 18 and 20 at the
 /// gun shop; wizardslop #10, the zoom-in at the bachelor party). Left out by
 /// default on an RX 9000 card ([`amd_leave_out`]).
 const AMD_MESH_RX9000: &str = "06a8af4c912176a2";
 
-/// The other mesh program such records stopped at (VIXO #68 on an RX 9070 XT,
-/// play log 17). Fewer reports: left out only when `VIXO_LEAVE_OUT` names it.
+/// The other mesh program such records stopped at (larp-amd #68 on an RX 9070 XT,
+/// play log 17). Fewer reports: left out only when `LARP_AMD_LEAVE_OUT` names it.
 const AMD_MESH_ASKED: &str = "4cc64e0e379e2541";
 
 /// Whether an AMD card's PCI device id is an RX 9000 card (RDNA 4: Navi 48
@@ -2549,7 +2549,7 @@ fn amd_rx9000(device_id: u32) -> bool {
     device_id & 0xff00 == 0x7500
 }
 
-/// The programs `VIXO_LEAVE_OUT` leaves out on an AMD card: unset or
+/// The programs `LARP_AMD_LEAVE_OUT` leaves out on an AMD card: unset or
 /// `default`, [`AMD_MESH_RX9000`] on an RX 9000 card and none on others; `off`
 /// (or `0`, `none`), none; else a list of `default`, `on` (or `1`: that
 /// program on any AMD card, an RX 7000 too) and 16-digit hashes, as
@@ -2582,7 +2582,7 @@ fn amd_leave_out() -> &'static [String] {
         let ids = crate::host::host().and_then(|h| h.adapter_ids());
         match ids {
             Some((0x1002, device)) => {
-                amd_leave_out_list(std::env::var("VIXO_LEAVE_OUT").ok().as_deref(), amd_rx9000(device))
+                amd_leave_out_list(std::env::var("LARP_AMD_LEAVE_OUT").ok().as_deref(), amd_rx9000(device))
             }
             _ => Vec::new(),
         }
@@ -2593,10 +2593,10 @@ fn amd_leave_out() -> &'static [String] {
 fn amd_leave_out_why(hash: &str) -> &'static str {
     match hash {
         AMD_MESH_RX9000 => {
-            "AMD RX 9000: the driver loses the device at this mesh program's dispatch (VIXO_LEAVE_OUT=off draws it)"
+            "AMD RX 9000: the driver loses the device at this mesh program's dispatch (LARP_AMD_LEAVE_OUT=off draws it)"
         }
-        AMD_MESH_ASKED => "AMD: named in VIXO_LEAVE_OUT (mesh program of a second crash record)",
-        _ => "AMD: named in VIXO_LEAVE_OUT",
+        AMD_MESH_ASKED => "AMD: named in LARP_AMD_LEAVE_OUT (mesh program of a second crash record)",
+        _ => "AMD: named in LARP_AMD_LEAVE_OUT",
     }
 }
 
@@ -2616,7 +2616,7 @@ fn say_left_out() {
         }
         if crate::host::host().is_some_and(|h| h.is_amd()) && amd_glass_out() {
             out.push(format!(
-                "{AMD_GLASS_PREPASS} (AMD amdxc64 breakable-glass prepass crash workaround, VIXO_GLASS_PREPASS=1 keeps it)"
+                "{AMD_GLASS_PREPASS} (AMD amdxc64 breakable-glass prepass crash workaround, LARP_AMD_GLASS_PREPASS=1 keeps it)"
             ));
         }
         if out.is_empty() {
@@ -2640,7 +2640,7 @@ fn left_out(shaders: &[Arc<Shader>]) -> Option<&'static str> {
         return Some(amd_leave_out_why(&s.hash.to_ascii_lowercase()));
     }
     if amd_glass_left_out(shaders) {
-        return Some("AMD amdxc64 breakable-glass prepass crash workaround (VIXO_GLASS_PREPASS=1 keeps it)");
+        return Some("AMD amdxc64 breakable-glass prepass crash workaround (LARP_AMD_GLASS_PREPASS=1 keeps it)");
     }
     None
 }

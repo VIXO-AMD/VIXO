@@ -1,5 +1,5 @@
-//! `larp play`: the start of the game that `bin\launch.ps1` made. Reads game-dir.txt and
-//! options.ini, sets the `LARP_*` switches, and runs `larp run` with its output in logs\play.log.
+//! `vixo play`: the start of the game that `bin\launch.ps1` made. Reads game-dir.txt and
+//! options.ini, sets the `LARP_*` switches, and runs `vixo run` with its output in logs\play.log.
 
 use std::{
     fs::{self, File},
@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 $url = 'https://github.com/intel/xess/releases/download/v3.0.2/XeSS_SDK_3.0.2.zip'
 $sha = '88B8A373F30E33F3558A77A93E634F11B8132FC3047EA1A8EDEEAD32B8471990'
 $dir = Join-Path $env:PLAY_BIN 'xess'
-$tmp = Join-Path $env:TEMP ('larp-xess-' + (Get-Random))
+$tmp = Join-Path $env:TEMP ('vixo-xess-' + (Get-Random))
 $code = 0
 try {
     New-Item -ItemType Directory -Force $tmp, $dir | Out-Null
@@ -79,13 +79,13 @@ pub fn main(root: Option<PathBuf>, series_s: bool, intro: bool) -> ! {
 }
 
 fn start(root: Option<PathBuf>, series_s: bool, intro: bool) -> Result<i32> {
-    let exe = std::env::current_exe().context("locating larp.exe")?;
-    let bin = exe.parent().context("larp.exe has no folder")?;
+    let exe = std::env::current_exe().context("locating VIXO.exe")?;
+    let bin = exe.parent().context("VIXO.exe has no folder")?;
     let root = std::path::absolute(app::find_root(root, bin))?;
 
     let (game_dir, _) = app::game_dir(&root);
     if game_dir.is_empty() {
-        bail!("no game-dir.txt: open the launcher (larp.exe) and pick the game's folder");
+        bail!("no game-dir.txt: open the launcher (VIXO.exe) and pick the game's folder");
     }
     let title = Path::new(&game_dir).join(app::GAME_EXE);
     if !title.is_file() {

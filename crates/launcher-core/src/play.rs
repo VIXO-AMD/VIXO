@@ -114,7 +114,7 @@ impl Options {
             ("compile_threads", "default", "LARP_PRELOAD_THREADS"),
             ("leave_out", "none", "LARP_LEAVE_OUT"),
             ("heap_nonuniform", "default", "LARP_HEAP_NONUNIFORM"),
-            ("amd_leave_out", "default", "VIXO_LEAVE_OUT"),
+            ("amd_leave_out", "default", "LARP_AMD_LEAVE_OUT"),
             ("prompts", "auto", "LARP_PROMPTS"),
             ("audio_gain", "default", "LARP_DSP_GAIN"),
         ] {

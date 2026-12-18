@@ -2,7 +2,7 @@
 name = "launcher-core"
 version = "1.0.0"
 edition = "2021"
-description = "Settings files, hardware detection and packaging for the VIXO launcher"
+description = "Settings files, hardware detection and packaging for the larp-amd launcher"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

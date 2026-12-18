@@ -169,7 +169,7 @@ fn session(t: u32) -> u32 {
 /// AMD's (one added to each), and whether Streamline presents the generated frames (our presents
 /// then count only the title's).
 pub(super) fn generation() -> (u32, &'static str, bool, bool) {
-    // VIXO: Intel's swap chain (`crate::xefg`) shows its own count of pictures for each the
+    // larp-amd: Intel's swap chain (`crate::xefg`) shows its own count of pictures for each the
     // layer presents; Streamline's path is LarpCity's only.
     if let Some((_, shown_each)) = crate::xefg::status() {
         return (shown_each, "XeSS", false, false);
