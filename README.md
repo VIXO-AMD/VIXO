@@ -239,7 +239,7 @@ This is the intended one-command path that stages the binary into `dist\bin\` to
 git clone https://github.com/VIXO-AMD/VIXO.git
 cd VIXO
 rustc --version                     # must match rust-toolchain.toml (1.98.1, msvc)
-cargo build --release -p larp       # produces target\release\larp.exe
+cargo build --release -p vixo       # produces target\release\larp.exe
 ```
 
 Then assemble the package folder by hand:
